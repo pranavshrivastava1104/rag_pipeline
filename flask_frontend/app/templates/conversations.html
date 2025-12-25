@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">Conversations</h1>
+  <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('documents.list_documents') }}">Documents</a>
+</div>
+
+<div class="card shadow-sm mb-3">
+  <div class="card-body">
+    <form method="GET" class="row g-2 align-items-end">
+      <div class="col-md-5">
+        <label class="form-label small text-muted">Filter by document</label>
+        <select class="form-select" name="document_id">
+          <option value="">All documents</option>
+          {% for d in documents %}
+            <option value="{{ d.document_id }}" {% if selected_document_id and (d.document_id|string) == (selected_document_id|string) %}selected{% endif %}>
+              {{ d.filename }} (id={{ d.document_id }})
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button class="btn btn-primary w-100" type="submit">Apply</button>
+      </div>
+    </form>
+
+    <hr />
+
+    <form method="POST" action="{{ url_for('conversations.delete_by_document') }}" class="row g-2 align-items-end">
+      <div class="col-md-5">
+        <label class="form-label small text-muted">Delete all conversations for document</label>
+        <select class="form-select" name="document_id" required>
+          <option value="" selected disabled>Choose a document</option>
+          {% for d in documents %}
+            <option value="{{ d.document_id }}">{{ d.filename }} (id={{ d.document_id }})</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button class="btn btn-outline-danger w-100" type="submit" onclick="return confirm('Delete all conversations for this document?')">Delete All</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% if conversations and conversations|length > 0 %}
+  <div class="list-group">
+    {% for c in conversations %}
+      <div class="list-group-item">
+        <div class="d-flex justify-content-between">
+          <div>
+            <div class="fw-semibold">Conversation {{ c.conversation_id }}</div>
+            <div class="small text-muted">document_id={{ c.document_id }} · started_at={{ c.started_at }} · messages={{ c.message_count }}</div>
+            <div class="small" style="white-space: pre-wrap;">{{ c.last_message_preview }}</div>
+          </div>
+          <div class="d-flex gap-2">
+            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('conversations.conversation_detail', conversation_id=c.conversation_id) }}">View</a>
+            <form method="POST" action="{{ url_for('conversations.delete_conversation', conversation_id=c.conversation_id) }}">
+              <button class="btn btn-sm btn-outline-danger" type="submit" onclick="return confirm('Delete this conversation?')">Delete</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="alert alert-info">No conversations found.</div>
+{% endif %}
+{% endblock %}

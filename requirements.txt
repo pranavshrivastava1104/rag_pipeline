@@ -1,0 +1,14 @@
+Flask==3.1.2
+requests>=2.31
+fastapi>=0.110
+uvicorn[standard]>=0.24
+sqlalchemy>=2.0
+pydantic>=2.0
+chromadb==0.5.23
+sentence-transformers>=2.2
+transformers>=4.40
+torch>=2.0
+PyMuPDF>=1.23
+python-docx>=1.1
+pillow>=10.0
+pytesseract>=0.3.10

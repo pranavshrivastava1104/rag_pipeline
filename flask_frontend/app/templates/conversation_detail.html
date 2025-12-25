@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-3">
+  <div>
+    <h1 class="h5 mb-1">Conversation {{ convo.conversation_id }}</h1>
+    <div class="small text-muted">Messages: {{ convo.messages|length }}</div>
+  </div>
+  <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('conversations.conversations_index') }}">Back</a>
+</div>
+
+{% if convo.messages and convo.messages|length > 0 %}
+  <div class="card shadow-sm">
+    <div class="card-body">
+      {% for m in convo.messages %}
+        <div class="mb-3">
+          <div class="small text-muted">{{ m.timestamp }} · {{ m.sender }}</div>
+          <div class="p-2 rounded border {% if m.sender == 'user' %}bg-light{% endif %}" style="white-space: pre-wrap;">{{ m.text }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+{% else %}
+  <div class="alert alert-info">No messages in this conversation.</div>
+{% endif %}
+{% endblock %}
