@@ -58,28 +58,28 @@ A full **Retrieval-Augmented Generation (RAG)** application that lets users **up
 ![Upload Screen](docs/screenshots/01-upload.png)
 
 **2) Documents List**
-![Documents Screen](docs/screenshots/02-documents.png)
+![Documents Screen](docs/screenshots/02-upload.png)
 
 **3) Q&A Chat View**
-![QA Screen](docs/screenshots/03-qa.png)
+![QA Screen](docs/screenshots/03-upload.png)
 
 **4) Summary View**
-![Summary Screen](docs/screenshots/04-summary.png)
+![Summary Screen](docs/screenshots/04-upload.png)
 
 **5) Conversations Management**
-![Conversations Screen](docs/screenshots/05-conversations.png)
+![Conversations Screen](docs/screenshots/05-upload.png)
 
 ---
 
 ### Backend (FastAPI Swagger)
 **6) Swagger Home**
-![Swagger Home](docs/screenshots/06-swagger-home.png)
+![Swagger Home](docs/screenshots/06-upload.png)
 
 **7) Upload Endpoint**
-![Swagger Upload](docs/screenshots/07-swagger-upload.png)
+![Swagger Upload](docs/screenshots/07-upload.png)
 
 **8) Summary Endpoint**
-![Swagger Summary](docs/screenshots/08-swagger-summary.png)
+![Swagger Summary](docs/screenshots/08-upload.png)
 
 ---
 
